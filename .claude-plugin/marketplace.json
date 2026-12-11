@@ -1,0 +1,16 @@
+{
+  "name": "ontolic",
+  "owner": {
+    "name": "Ontolic"
+  },
+  "metadata": {
+    "description": "Ontolic's plugins for coding agents."
+  },
+  "plugins": [
+    {
+      "name": "ontolic",
+      "source": "./",
+      "description": "Keep a project's ontology on Ontolic in step with its code: align on intent before work, check for drift before commits, and link graph branches to pull requests."
+    }
+  ]
+}

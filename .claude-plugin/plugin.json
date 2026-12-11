@@ -1,0 +1,7 @@
+{
+  "name": "ontolic",
+  "version": "0.1.0",
+  "description": "Keep a project's ontology on Ontolic in step with its code: align on intent before work, check for drift before commits, and link graph branches to pull requests.",
+  "author": { "name": "Ontolic" },
+  "homepage": "https://ontolic.com"
+}

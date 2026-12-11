@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ontolic": {
+      "type": "http",
+      "url": "https://ontolic.com/mcp"
+    }
+  }
+}
