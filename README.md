@@ -1,6 +1,6 @@
 # Ontolic for coding projects
 
-Keep an [Ontolic](https://ontolic.com) graph sync'd with its code. Coding agents read the graph before work starts, propose changes to it on a branch, check for drift before each commit, and link the branch to the pull request, so intent and code are reviewed together.
+Keep an [Ontolic](https://ontolic.com) graph in sync with its code. Coding agents read the graph before work starts, propose changes to it on a branch, check for drift before each commit, and link the branch to the pull request, so intent and code are reviewed together.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Other MCP clients can connect to `https://ontolic.com/mcp` directly and use the 
 
 ## What the graph is for
 
-The graph may hold the project's concepts, rules, and open questions. It is product intent, not a map of the code. Code that disagrees with the graph should require a change for either corpus.
+The graph may hold the project's concepts, rules, and open questions. It is product intent, not a map of the code. When code and graph disagree, one of them has to change, and you decide which.
 
 ## The loop
 
@@ -30,11 +30,11 @@ Each task or commit runs once through it:
 2. **Check for drift.** Before each commit, the agent compares the change against the nodes it touches and updates the branch where they've parted.
 3. **Link.** When the pull request opens, the graph branch and the PR reference each other. The graph branch merges when the PR lands, unless you turn its auto-merge off.
 
-Agents write to branches of the `main` Ontolic graph and (auto)merge after the related code lands.
+Agents never write to main. Their graph changes sit on a branch, which merges when its pull request lands, or when a person merges it.
 
 ## Writing nodes
 
-Ontolic serves its writing guide to agents through the `writing_guide` tool, so every repository reads the current rules rather than a copy. It covers what belongs in a graph, how to link concepts, and keeping each specific in one node. 
+Ontolic serves its writing guide to agents through the `writing_guide` tool, so every repository reads the current rules rather than a copy. It covers what belongs in a graph, how to link concepts, and keeping each specific in one node.
 
 ## Adapting it to a project
 
