@@ -1,6 +1,6 @@
 # Ontolic for coding projects
 
-Keep a project's ontology on [Ontolic](https://ontolic.com) in step with its code. The ontology is a graph of the project's core concepts and how they relate. Coding agents read it before work starts, propose changes to it on a branch, check for drift before each commit, and link the branch to the pull request, so intent and code are reviewed together.
+Keep an [Ontolic](https://ontolic.com) graph sync'd with its code. Coding agents read the graph before work starts, propose changes to it on a branch, check for drift before each commit, and link the branch to the pull request, so intent and code are reviewed together.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Other MCP clients can connect to `https://ontolic.com/mcp` directly and use the 
 
 ## What the graph is for
 
-The graph holds what the project means to be: its concepts, the rules that must always hold for each, and the questions still open. It is product intent, not a map of the code. Code that disagrees with the graph is a finding, in whichever direction the fix runs.
+The graph may hold the project's concepts, rules, and open questions. It is product intent, not a map of the code. Code that disagrees with the graph should require a change for either corpus.
 
 ## The loop
 
@@ -30,11 +30,11 @@ Each task or commit runs once through it:
 2. **Check for drift.** Before each commit, the agent compares the change against the nodes it touches and updates the branch where they've parted.
 3. **Link.** When the pull request opens, the graph branch and the PR reference each other. The graph branch merges when the PR lands, unless you turn its auto-merge off.
 
-Agents never write to main. Every graph change is on a branch a person merges.
+Agents write to branches of the `main` Ontolic graph and (auto)merge after the related code lands.
 
 ## Writing nodes
 
-Ontolic serves its writing guide to agents through the `writing_guide` tool, so every repository reads the current rules rather than a copy. It covers what belongs in a graph, how to link concepts, and keeping each specific in one node. How a node's body is laid out is up to each project.
+Ontolic serves its writing guide to agents through the `writing_guide` tool, so every repository reads the current rules rather than a copy. It covers what belongs in a graph, how to link concepts, and keeping each specific in one node. 
 
 ## Adapting it to a project
 
